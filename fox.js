@@ -75,7 +75,7 @@
       '<div class="ksp-copy"><p class="ksp-kick">● 705% funded · $17.6k raised</p>'+
       '<h2 id="ksp-h">Only 11 copies left until Dec 25</h2>'+
       (cd?'<div class="ksp-tm ksp-big" role="timer" aria-label="Time left to claim a copy"><span><b>00</b>days</span><span><b>00</b>hrs</span><span><b>00</b>min</span><span><b>00</b>sec</span></div>':'<p class="ksp-end">Back it on Kickstarter</p>')+
-      '<p class="ksp-sub">The last 11 copies of <i>Somehow, City Pop</i> are open until 25 December. We\'re also <b>less than $400</b> from the next stretch goal: a launch party in Tokyo.</p>'+
+      '<p class="ksp-sub">The last 11 copies of <i>Somehow, City Pop</i>, 3 First Editions and 8 Limited Editions, are open until 25 December. We\'re also <b>less than $400</b> from the next stretch goal: a launch party in Tokyo.</p>'+
       '<a class="ksp-cta" href="'+U+'" target="_blank" rel="noopener">Claim a copy · from $75 <span>→</span></a>'+
       '<button type="button" class="ksp-no">No thanks</button></div></div>';
     d.body.appendChild(w);
