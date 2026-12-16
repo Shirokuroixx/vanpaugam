@@ -4,5 +4,11 @@
 /style.css
   Cache-Control: public, max-age=3600
 
+/retro.css
+  Cache-Control: public, max-age=3600
+
+/retro.js
+  Cache-Control: public, max-age=3600
+
 /*
   X-Content-Type-Options: nosniff

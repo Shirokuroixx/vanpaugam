@@ -3,7 +3,7 @@ import xml.etree.ElementTree as ET
 from urllib.parse import unquote
 
 SRC, OUT, CSS = sys.argv[1], sys.argv[2], sys.argv[3]
-ASSET_V=hashlib.md5(open(CSS,"rb").read()+open(os.path.join(os.path.dirname(CSS),"fox.js"),"rb").read()).hexdigest()[:8]
+ASSET_V=hashlib.md5(open(CSS,"rb").read()+open(os.path.join(os.path.dirname(CSS),"fox.js"),"rb").read()+open(os.path.join(os.path.dirname(CSS),"retro.css"),"rb").read()+open(os.path.join(os.path.dirname(CSS),"retro.js"),"rb").read()).hexdigest()[:8]
 SITE = "https://vanpaugam.com"
 NS = {"content":"http://purl.org/rss/1.0/modules/content/","excerpt":"http://wordpress.org/export/1.2/excerpt/",
       "wp":"http://wordpress.org/export/1.2/","dc":"http://purl.org/dc/elements/1.1/"}
@@ -104,8 +104,9 @@ def head(path,title,desc,img,date):
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700&family=Zen+Old+Mincho:wght@400;700&family=DotGothic16&family=Press+Start+2P&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/style.css?v={ASSET_V}"><script src="/img/kitsune-cursor.js" defer></script>{ld}
-<script>try{{var t=localStorage.getItem("vp-theme");if(t)document.documentElement.dataset.theme=t}}catch(e){{}}</script>
+<link rel="stylesheet" href="/style.css?v={ASSET_V}"><link rel="stylesheet" href="/retro.css?v={ASSET_V}"><script src="/img/kitsune-cursor.js" defer></script>{ld}
+<meta name="theme-color" content="#E9EAE6"><meta name="color-scheme" content="light dark">
+<script>try{{var r=document.documentElement,t=localStorage.getItem("vp-theme");if(t)r.dataset.theme=t;if(t?t==="dark":matchMedia("(prefers-color-scheme: dark)").matches)r.classList.add("vp-dark")}}catch(e){{}}</script>
 </head><body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="site-head"><div class="wrap"><a class="mark" href="/">VAN PAUGAM</a><a class="nav-ks" href="{ks("nav")}" target="_blank" rel="noopener"><span class="nav-ks-dot" aria-hidden="true"></span><span class="nav-ks-t">Back the book</span></a><button class="nav-btn" type="button" aria-expanded="false" aria-controls="site-nav"><span class="nav-ico" aria-hidden="true"><i></i><i></i><i></i></span><span class="nav-lbl">Menu</span></button><nav class="site-nav" id="site-nav">{nav}{SOCIAL_HTML}<button class="theme" type="button" id="theme" aria-label="Switch between light and dark">Dark</button></nav></div></header>
@@ -131,7 +132,7 @@ FOOT=f"""</main>
 <div><h4>Contact <span class="fjp">連絡</span></h4><ul><li><a href="/contact">Booking &amp; press</a></li><li><a href="/media-kit/">Interactive media kit</a></li><li><a href="/media-kit/van-paugam-media-kit.pdf" download>Media kit PDF</a></li><li><a href="mailto:info@vanpaugam.com">info@vanpaugam.com</a></li><li><a href="{IG}" rel="me noopener">Instagram</a></li><li><a href="{FB}" rel="me noopener">Facebook</a></li></ul></div>
 </div>
 <p class="colophon">© Van Paugam {2026}. Chicago.</p></div></footer>
-<script src="/fox.js?v={ASSET_V}" defer></script>
+<script src="/fox.js?v={ASSET_V}" defer></script><script src="/retro.js?v={ASSET_V}" defer></script>
 <script>(function(){{var h=document.querySelector(".nav-btn");if(!h)return;var r=document.documentElement;function set(o){{r.classList.toggle("nav-open",o);h.setAttribute("aria-expanded",o)}}
 h.addEventListener("click",function(){{set(!r.classList.contains("nav-open"))}});document.addEventListener("keydown",function(e){{if(e.key==="Escape")set(false)}});document.addEventListener("click",function(e){{if(r.classList.contains("nav-open")&&!e.target.closest(".site-nav,.nav-btn"))set(false)}});
 document.querySelectorAll(".site-nav a").forEach(function(a){{a.addEventListener("click",function(){{set(false)}})}});}})();</script>
@@ -142,11 +143,21 @@ label();b.addEventListener("click",function(){{r.dataset.theme=dark()?"light":"d
 try{{localStorage.setItem("vp-theme",r.dataset.theme)}}catch(e){{}}label()}});}})();</script>
 </body></html>"""
 
+def lazy_media(b):
+    """iframes lazy-load; images decode async; images after the first two lazy-load."""
+    b=re.sub(r'<iframe(?![^>]*\bloading=)',r'<iframe loading="lazy"',b)
+    n=[0]
+    def _img(m):
+        t=m.group(0); n[0]+=1
+        if "decoding=" not in t: t=t.replace("<img","<img decoding=\"async\"",1)
+        if n[0]>2 and "loading=" not in t and "fetchpriority" not in t: t=t.replace("<img","<img loading=\"lazy\"",1)
+        return t
+    return re.sub(r'<img\b[^>]*>',_img,b)
 WRITTEN={}
 def write(path,body,title,desc,img=None,date=None):
     d=os.path.join(OUT,path.strip("/")); os.makedirs(d,exist_ok=True)
     foot=re.sub(r"<!--bkp-->.*?<!--/bkp-->","",FOOT,flags=re.S) if path=="/somehow-city-pop-book" else FOOT
-    open(os.path.join(d,"index.html"),"w",encoding="utf-8").write(ren_img(head(path,title,desc,img,date)+body+foot))
+    open(os.path.join(d,"index.html"),"w",encoding="utf-8").write(ren_img(head(path,title,desc,img,date)+lazy_media(body)+foot))
     WRITTEN[path]=body
 
 def plain(s,n=165):
@@ -1291,6 +1302,16 @@ urls.append(("/media-kit/",""))
 # ---------- assets ----------
 shutil.copy(CSS,os.path.join(OUT,"style.css"))
 shutil.copy(os.path.join(os.path.dirname(CSS),"fox.js"),os.path.join(OUT,"fox.js"))
+for _rf in ("retro.css","retro.js"): shutil.copy(os.path.join(os.path.dirname(CSS),_rf),os.path.join(OUT,_rf))
+# 404 "no signal" page (Netlify serves /404.html for missing URLs)
+_404=head("/404","Page not found","This page is off the air.",None,None)
+_404=re.sub(r'<link rel="canonical"[^>]*>','<meta name="robots" content="noindex">',_404)
+_404+=('<div class="wrap vp-404"><div class="bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>'
+ '<p class="code">ERROR 404 · NO SIGNAL</p><h1>This channel is off the air.</h1>'
+ '<p>The page you tuned to has moved or never aired. Try one of these, or press <kbd>/</kbd> to jump anywhere.</p>'
+ '<nav aria-label="Suggested pages"><a class="btn" href="/blog">Writing</a><a class="btn btn-ghost" href="/somehow-city-pop-book">The book</a>'
+ '<a class="btn btn-ghost" href="/mixes">DJ mixes</a><a class="btn btn-ghost" href="/contact">Booking</a><a class="btn btn-ghost" href="/">Home</a></nav></div>')
+open(os.path.join(OUT,"404.html"),"w",encoding="utf-8").write(ren_img(_404+FOOT))
 open(os.path.join(OUT,"sitemap.xml"),"w").write(
   '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
   +"".join(f"  <url><loc>{SITE}{u}</loc>{f'<lastmod>{d}</lastmod>' if d else ''}</url>\n" for u,d in sorted(set(urls)))
@@ -1302,6 +1323,8 @@ extra.append(("/blog/rare-city-pop-vinyl-repress","/blog/tatsuro-yamashita-vinyl
 open(os.path.join(OUT,"_headers"),"w").write(
   "/img/*\n  Cache-Control: public, max-age=31536000, immutable\n\n"
   "/style.css\n  Cache-Control: public, max-age=3600\n\n"
+  "/retro.css\n  Cache-Control: public, max-age=3600\n\n"
+  "/retro.js\n  Cache-Control: public, max-age=3600\n\n"
   "/*\n  X-Content-Type-Options: nosniff\n")
 open(os.path.join(OUT,"_redirects"),"w").write(
   "# /api/reissues is served by netlify/functions/reissues.mjs\n"
