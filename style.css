@@ -2265,7 +2265,7 @@ to{clip-path:inset(0);transform:none;filter:none;opacity:1}}
 @media (prefers-reduced-motion:reduce){.rc-cart{opacity:1;transform:none}.rc-coin,.rc-lvup,.rc-run{display:none}.bl-bub:hover h3,.pd-bub:hover h3,.hm-tile:hover strong,.mx-card:hover .mx-t,.bk-tier:hover h3,.ap h1:hover{animation:none}}
 
 /* countdown pop-up (Dec 2026): timer is the headline */
-.ksp-big{gap:10px}.ksp-big b{font-size:clamp(1.8rem,6vw,2.6rem);min-width:1.9em;padding:.45rem .3rem}
+.ksp-big{gap:10px}.ksp-big b{font-size:clamp(1.5rem,4.6vw,2.05rem);min-width:1.7em;padding:.4rem .25rem}
 .ksp-big span{font-size:.6rem}
 .ksp-end{margin:0;font:700 1.3rem "Space Mono",monospace;color:#bf4430}
 @media (max-width:560px){.ksp-big{gap:6px}}
