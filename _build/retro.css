@@ -214,3 +214,4 @@ time,.meta,.bl-meta,.bl-count,.ap-meta{font-variant-numeric:tabular-nums}
 @media print{html.vp-dark body::after,.site-head,.site-foot,.vp-top,.vp-toast,.vp-hl,.vp-toc,.bk-promo,.nav-ks,.btn-row,iframe,.vp-eot{display:none!important}
   body{background:#fff!important;color:#000!important}*{box-shadow:none!important;text-shadow:none!important}
   .prose a[href^="http"]::after{content:" (" attr(href) ")";font-size:.8em;word-break:break-all}}
+@media (max-width:640px){.site-foot{padding-bottom:64px}}
