@@ -59,9 +59,9 @@
   var up=function(){var m=d.documentElement.scrollHeight-innerHeight;pb.style.transform='scaleX('+(m>0?scrollY/m:0)+')';};
   addEventListener('scroll',up,{passive:true});addEventListener('resize',up);up();
 })();
-/* Kickstarter pop-up: once per visitor, after 45% scroll or 20s. Never on the book page. ?kspop shows it now. */
+/* Book pop-up (last 11 copies until 25 Dec): once per visitor, after 45% scroll or 20s. Never on the book page. ?kspop shows it now. */
 (function(){
-  var d=document,K='vp-kspop3',E='2026-12-11T18:00:00-06:00',U='https://www.kickstarter.com/projects/somehow-citypop-book/somehow-city-pop-japanese-records-1975-1990?ref=vp_popup&utm_source=vanpaugam.com&utm_medium=website&utm_campaign=book&utm_content=popup';
+  var d=document,K='vp-kspop5',E='2026-12-25T23:59:59-06:00',U='https://www.kickstarter.com/projects/somehow-citypop-book/somehow-city-pop-japanese-records-1975-1990?ref=vp_popup&utm_source=vanpaugam.com&utm_medium=website&utm_campaign=book&utm_content=popup';
   var force=/[?&]kspop/.test(location.search),end=Date.parse(E),st,done=false;
   try{st=localStorage.getItem(K)}catch(e){}
   if(!force&&(st||/somehow-city-pop-book/.test(location.pathname)||(end&&Date.now()>end)))return;
@@ -72,16 +72,16 @@
     w.innerHTML='<div class="ksp-bg"></div><div class="ksp-card"><button type="button" class="ksp-x" aria-label="Close">×</button>'+
       '<div class="ksp-sun" aria-hidden="true"></div><div class="ksp-jp" aria-hidden="true">シティポップ</div>'+
       '<div class="ksp-art"><img src="/img/book/cover.webp" alt="Somehow, City Pop book cover" width="920" height="1200"><span class="ksp-obi">初版 · FIRST EDITION · 限定</span></div>'+
-      '<div class="ksp-copy"><p class="ksp-kick">● Final days · Live on Kickstarter</p>'+
-      '<h2 id="ksp-h">The campaign ends in</h2>'+
-      (cd?'<div class="ksp-tm ksp-big" role="timer" aria-label="Time until the campaign ends"><span><b>00</b>days</span><span><b>00</b>hrs</span><span><b>00</b>min</span><span><b>00</b>sec</span></div>':'<p class="ksp-end">Campaign ended</p>')+
-      '<p class="ksp-sub">Last chance to back <i>Somehow, City Pop</i> on Kickstarter. It closes Friday 11 December at 6 PM Chicago time. After that, the First Edition is gone.</p>'+
-      '<a class="ksp-cta" href="'+U+'" target="_blank" rel="noopener">Get the First Edition · $75 <span>→</span></a>'+
+      '<div class="ksp-copy"><p class="ksp-kick">● 705% funded · $17.6k raised</p>'+
+      '<h2 id="ksp-h">Only 11 copies left until Dec 25</h2>'+
+      (cd?'<div class="ksp-tm ksp-big" role="timer" aria-label="Time left to claim a copy"><span><b>00</b>days</span><span><b>00</b>hrs</span><span><b>00</b>min</span><span><b>00</b>sec</span></div>':'<p class="ksp-end">Back it on Kickstarter</p>')+
+      '<p class="ksp-sub">The last 11 copies of <i>Somehow, City Pop</i> are open until 25 December. We\'re also <b>less than $400</b> from the next stretch goal: a launch party in Tokyo.</p>'+
+      '<a class="ksp-cta" href="'+U+'" target="_blank" rel="noopener">Claim a copy · from $75 <span>→</span></a>'+
       '<button type="button" class="ksp-no">No thanks</button></div></div>';
     d.body.appendChild(w);
     var bs=w.querySelectorAll('.ksp-tm b'),tk;
     function tick(){var s=Math.max(0,(end-Date.now())/1e3|0),v=[s/86400|0,s%86400/3600|0,s%3600/60|0,s%60];
-      bs.forEach(function(b,i){var t=('0'+v[i]).slice(-2);if(b.textContent!==t){b.textContent=t;b.classList.remove('f');void b.offsetWidth;b.classList.add('f')}});if(!s){clearInterval(tk);var t=w.querySelector('.ksp-tm');if(t)t.outerHTML='<p class="ksp-end">Campaign ended</p>'}}
+      bs.forEach(function(b,i){var t=('0'+v[i]).slice(-2);if(b.textContent!==t){b.textContent=t;b.classList.remove('f');void b.offsetWidth;b.classList.add('f')}});if(!s){clearInterval(tk);var t=w.querySelector('.ksp-tm');if(t)t.outerHTML='<p class="ksp-end">Back it on Kickstarter</p>'}}
     if(bs.length){tick();tk=setInterval(tick,1000)}
     var last=d.activeElement;
     function close(){clearInterval(tk);w.classList.add('out');d.removeEventListener('keydown',kd);setTimeout(function(){w.remove()},350);if(last&&last.focus)last.focus()}
