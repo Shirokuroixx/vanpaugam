@@ -75,7 +75,7 @@
       '<div class="ksp-copy"><p class="ksp-kick">● Next stretch goal · $17,780 raised</p>'+
       '<h2 id="ksp-h">$220 away from a launch party in Tokyo</h2>'+
       '<div class="ksp-goal" role="img" aria-label="$17,780 of the $18,000 Tokyo launch party goal"><i style="width:89%"></i></div><p class="ksp-goal-l"><span>$16,000</span><span>$18,000 · Tokyo</span></p>'+
-      '<p class="ksp-sub">One more push takes <i>Somehow, City Pop</i> to Tokyo, the city that made this music. Only <b>9 of 150 copies</b> are left (the last First Edition and 8 Limited Editions), open until 25 December.</p>'+
+      '<p class="ksp-sub">Hit $18,000 and we hire <b>Mika Bridgebook</b> and her band to play City Pop covers live in Roppongi, Tokyo, fall 2027. Only <b>9 of 150 copies</b> are left (the last First Edition and 8 Limited Editions), open until 25 December.</p>'+
       (cd?'<div class="ksp-tm" role="timer" aria-label="Time left to claim a copy"><span><b>00</b>days</span><span><b>00</b>hrs</span><span><b>00</b>min</span><span><b>00</b>sec</span></div>':'')+
       '<a class="ksp-cta" href="'+U+'" target="_blank" rel="noopener">Get us to Tokyo · from $75 <span>→</span></a>'+
       '<button type="button" class="ksp-no">No thanks</button></div></div>';
