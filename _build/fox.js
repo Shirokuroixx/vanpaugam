@@ -85,7 +85,7 @@
       bs.forEach(function(b,i){var t=('0'+v[i]).slice(-2);if(b.textContent!==t){b.textContent=t;b.classList.remove('f');void b.offsetWidth;b.classList.add('f')}});if(!s){clearInterval(tk);var t=w.querySelector('.ksp-tm');if(t)t.remove()}}
     if(bs.length){tick();tk=setInterval(tick,1000)}
     var last=d.activeElement;
-    function close(){clearInterval(tk);w.classList.add('out');d.removeEventListener('keydown',kd);setTimeout(function(){w.remove()},350);if(last&&last.focus)last.focus()}
+    function close(){clearInterval(tk);w.classList.add('out');d.removeEventListener('keydown',kd);setTimeout(function(){w.remove()},350);if(last&&last.focus)last.focus({preventScroll:true});if(location.pathname==='/'||location.pathname==='/index.html')scrollTo({top:0,behavior:'instant'})}
     function kd(e){if(e.key==='Escape')close()}
     d.addEventListener('keydown',kd);
     w.querySelector('.ksp-x').onclick=w.querySelector('.ksp-no').onclick=w.querySelector('.ksp-bg').onclick=close;
