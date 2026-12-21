@@ -115,7 +115,7 @@ def head(path,title,desc,img,date):
 FOOT=f"""</main>
 <footer class="site-foot"><div class="wrap"><!--bkp--><div class="bk-promo">
 <span class="bkp-art"><img src="/img/book/promo.webp" alt="" width="400" height="279" loading="lazy"><span class="bkp-obi">初版 · 1ST ED.</span></span>
-<span class="bkp-copy"><span class="bkp-kick">● Only 9 copies left · Until 25 Dec · From $75</span><a class="bkp-title bkp-link" href="/somehow-city-pop-book">Somehow, City Pop</a>
+<span class="bkp-copy"><span class="bkp-kick">● Last 8 copies · Until 25 Dec · Limited Edition $150</span><a class="bkp-title bkp-link" href="/somehow-city-pop-book">Somehow, City Pop</a>
 <span class="bkp-rot"><span>A City Pop reference guide with photographs</span><span>102 records, 1975–1990</span><span>Only 150 numbered copies</span></span></span>
 <a class="bkp-cta" href="{ks("footer")}" target="_blank" rel="noopener">Back it on Kickstarter <span aria-hidden="true">↗</span></a></div>
 <!--/bkp--><div class="foot-top"><div class="foot-brand"><h4>VAN PAUGAM <span class="fjp">ヴァン</span></h4><p>Japanese music, writing, and DJ sets from Chicago.</p></div>
@@ -860,7 +860,7 @@ for link,(title,desc,body,thumb) in pages.items():
     if link=="/somehow-city-pop-book":
         with open(os.path.join(os.path.dirname(__file__),"book.html"),encoding="utf-8") as book_file:
             book_body=re.sub(r"__KS_([\w-]+)__",lambda m: KS_END if m.group(1)=="END" else ks("book-"+m.group(1)),book_file.read())
-        write(link,book_body,title,"Somehow, City Pop: Japanese Records, 1975–1990. A 208-page hardcover City Pop reference guide with photographs, by Chicago City Pop DJ Van Paugam. Funded at seven times its goal, with only 9 copies left until 25 December.","/img/book/cover.webp")
+        write(link,book_body,title,"Somehow, City Pop: Japanese Records, 1975–1990. A 208-page hardcover City Pop reference guide with photographs, by Chicago City Pop DJ Van Paugam. Funded at seven times its goal, with only 8 copies left until 25 December.","/img/book/cover.webp")
         urls.append((link,""))
         continue
     if link=="/about-van-paugam":
@@ -1120,7 +1120,7 @@ home=f"""<section class="sideA"><div class="wrap sideA-in">
 <section class="bk-rv hm-book" aria-labelledby="hm-book-h"><div class="hm-sun" aria-hidden="true"></div>
 <p class="bk-label">03 · The book <span class="jp">書籍</span></p>
 <div class="hm-book-in">{f'<a class="hm-cover" href="/somehow-city-pop-book"><img src="{book_img}" alt="Cover of Somehow, City Pop" loading="lazy"><span>FULLY FUNDED</span></a>' if book_img else ''}
-<div><h2 id="hm-book-h">Somehow, City Pop</h2><p>A City Pop reference guide with photographs. 102 records. Funded at seven times its goal. Only 9 copies left, until 25 December.</p><p class="hm-tw">First Edition from $75, limited to 100 copies.</p></div></div>
+<div><h2 id="hm-book-h">Somehow, City Pop</h2><p>A City Pop reference guide with photographs. 102 records. Funded at seven times its goal. Only 8 copies left, until 25 December.</p><p class="hm-tw">First Edition sold out. Limited Edition $150, 8 of 30 left.</p></div></div>
 <video class="hm-vid" src="/img/book/launch-video.mp4" poster="/img/book/launch-video.jpg" muted loop playsinline autoplay preload="none" controls aria-label="Somehow, City Pop trailer"></video>
 <img class="bk-funded-badge" src="/img/book/ks-just-funded.png" alt="Just funded on Kickstarter" width="246" height="171">
 <div class="btn-row"><a class="btn" href="{ks("home")}" target="_blank" rel="noopener">Back it on Kickstarter</a><a class="btn btn-ghost" href="/somehow-city-pop-book">About the book</a></div></section>
@@ -1402,7 +1402,7 @@ for _f in glob.glob(os.path.join(OUT,"**","index.html"),recursive=True)+[os.path
     _h=_h.replace("</head>",_ICON+"</head>",1)
     if _GC: _h=_h.replace("</body>",_GC+"</body>",1)
     if _rel=="index.html":  # homepage: book strip in the first screen
-        _h=_h.replace('<main id="main">','<main id="main"><a class="bkbar" href="'+ks("home-bar")+'" target="_blank" rel="noopener"><span class="bkbar-dot" aria-hidden="true">●</span> <b>Somehow, City Pop</b> — Only 9 copies left, until Dec 25. Just $220 from the Tokyo launch party. <u>Back it ↗</u></a>',1)
+        _h=_h.replace('<main id="main">','<main id="main"><a class="bkbar" href="'+ks("home-bar")+'" target="_blank" rel="noopener"><span class="bkbar-dot" aria-hidden="true">●</span> <b>Somehow, City Pop</b> — Only 8 copies left, until Dec 25. Just $220 from the Tokyo launch party. <u>Back it ↗</u></a>',1)
     elif _rel.startswith("blog/") and _rel!="blog/index.html" and re.search(r'class="[^"]*\b(ar-body|ap-body|tt)\b',_h):  # posts: card after the 3rd paragraph
         _i=re.search(r'class="[^"]*\b(ar-body|ap-body|tt)\b',_h).start(); _n=0
         for _m in re.finditer(r"</p>",_h[_i:]):
