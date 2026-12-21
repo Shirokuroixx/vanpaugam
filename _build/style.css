@@ -2295,3 +2295,5 @@ to{clip-path:inset(0);transform:none;filter:none;opacity:1}}
 .bk-tokyo-cta:hover{transform:translate(-2px,-2px)}
 @media (prefers-reduced-motion:reduce){.bk-tokyo-bar i{animation:none}}
 .bk-tokyo-mika{position:relative;margin:1.25rem 0 0;padding:1rem 1.2rem;background:var(--bk-ink);color:#f3ece0;font:700 clamp(1.05rem,2.4vw,1.4rem)/1.3 "Space Grotesk",sans-serif}.bk-tokyo-mika b{display:inline-block;margin-right:.4rem;padding:.15rem .5rem;background:var(--bk-red);font:700 .72rem/1.6 "Space Mono",monospace;letter-spacing:.14em;text-transform:uppercase;vertical-align:.2em}.bk-tokyo-mika span{display:block;margin-top:.5rem;font:.68rem "Space Mono",monospace;letter-spacing:.18em;text-transform:uppercase;color:#d8cfc0}
+.bk-picks .bk-pick-sold{display:flex;flex-direction:column;gap:.2rem;padding:.85rem 1rem;border:1px dashed var(--bk-rule);color:var(--bk-rule);font:inherit;letter-spacing:0;text-transform:none}
+@media (max-width:640px){.bk-picks .bk-pick-sold{flex-direction:row;align-items:baseline;justify-content:space-between}}
