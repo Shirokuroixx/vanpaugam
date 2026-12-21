@@ -2276,3 +2276,7 @@ to{clip-path:inset(0);transform:none;filter:none;opacity:1}}
 .bk-press blockquote{margin:0;font:1.15rem/1.45 "Newsreader","Zen Old Mincho",serif}
 .bk-press .bk-pub{font:700 .68rem "Space Mono",monospace;letter-spacing:.14em;text-transform:uppercase;color:#bf4430}
 .bk-press .bk-ttl{font-size:.9rem;opacity:.75}.bk-press .bk-ttl span{white-space:nowrap}
+
+/* pop-up Tokyo meter 2026-12-20 */
+.ksp-goal{height:12px;background:#0E1626;border-radius:2px;overflow:hidden}.ksp-goal i{display:block;height:100%;background:#bf4430}
+.ksp-goal-l{display:flex;justify-content:space-between;margin:-6px 0 0;font:.6rem "Space Mono",monospace;letter-spacing:.12em;text-transform:uppercase;color:#3a3f4b}
