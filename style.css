@@ -2280,3 +2280,17 @@ to{clip-path:inset(0);transform:none;filter:none;opacity:1}}
 /* pop-up Tokyo meter 2026-12-20 */
 .ksp-goal{height:12px;background:#0E1626;border-radius:2px;overflow:hidden}.ksp-goal i{display:block;height:100%;background:#bf4430}
 .ksp-goal-l{display:flex;justify-content:space-between;margin:-6px 0 0;font:.6rem "Space Mono",monospace;letter-spacing:.12em;text-transform:uppercase;color:#3a3f4b}
+/* book page Tokyo banner 2026-12-21 */
+.bk-tokyo{position:relative;overflow:hidden;margin:0 0 clamp(16px,3vw,28px);padding:clamp(20px,4vw,40px);background:var(--bk-red);color:#f3ece0;border:2px solid var(--bk-ink)}
+.bk-tokyo::after{content:"東京";position:absolute;right:-.05em;bottom:-.28em;font:900 clamp(6rem,20vw,13rem)/1 "Zen Old Mincho",serif;color:rgba(255,255,255,.08);pointer-events:none}
+.bk-tokyo-top,.bk-tokyo-l{position:relative;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font:.72rem "Space Mono",monospace;letter-spacing:.18em;text-transform:uppercase}
+.bk-tokyo h2{position:relative;margin:.5rem 0 1rem;font:700 clamp(2rem,6.4vw,4.4rem)/1.02 "Space Grotesk",sans-serif;letter-spacing:-.02em;color:#f3ece0}
+.bk-tokyo h2 em{font-style:normal;color:var(--bk-ink)}
+.bk-tokyo-bar{position:relative;height:16px;background:var(--bk-ink)}.bk-tokyo-bar i{display:block;height:100%;background:#f3ece0;animation:bkTk 1.6s cubic-bezier(.2,.8,.2,1) both}
+@keyframes bkTk{from{width:0}}
+.bk-tokyo-l{margin-top:.5rem;font-size:.62rem}
+.bk-tokyo-row{position:relative;display:flex;align-items:center;justify-content:space-between;gap:16px 28px;flex-wrap:wrap;margin-top:1.25rem}
+.bk-tokyo-row p{margin:0;max-width:38rem;font:1.05rem/1.45 "Newsreader",serif}
+.bk-tokyo-cta{flex:none;padding:.9rem 1.4rem;background:var(--bk-ink);color:#f3ece0!important;font:700 .8rem "Space Mono",monospace;letter-spacing:.14em;text-transform:uppercase;text-decoration:none;box-shadow:4px 4px 0 #f3ece0;transition:transform .15s}
+.bk-tokyo-cta:hover{transform:translate(-2px,-2px)}
+@media (prefers-reduced-motion:reduce){.bk-tokyo-bar i{animation:none}}
