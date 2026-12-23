@@ -72,9 +72,9 @@
     w.innerHTML='<div class="ksp-bg"></div><div class="ksp-card"><button type="button" class="ksp-x" aria-label="Close">×</button>'+
       '<div class="ksp-sun" aria-hidden="true"></div><div class="ksp-jp" aria-hidden="true">シティポップ</div>'+
       '<div class="ksp-art"><img src="/img/book/cover.webp" alt="Somehow, City Pop book cover" width="920" height="1200"><span class="ksp-obi">初版 · FIRST EDITION · 限定</span></div>'+
-      '<div class="ksp-copy"><p class="ksp-kick">● Next stretch goal · $17,780 raised</p>'+
-      '<h2 id="ksp-h">$220 away from a launch party in Tokyo</h2>'+
-      '<div class="ksp-goal" role="img" aria-label="$17,780 of the $18,000 Tokyo launch party goal"><i style="width:89%"></i></div><p class="ksp-goal-l"><span>$16,000</span><span>$18,000 · Tokyo</span></p>'+
+      '<div class="ksp-copy"><p class="ksp-kick">● Next stretch goal · $17,950 raised</p>'+
+      '<h2 id="ksp-h">$50 away from a launch party in Tokyo</h2>'+
+      '<div class="ksp-goal" role="img" aria-label="$17,950 of the $18,000 Tokyo launch party goal"><i style="width:97.5%"></i></div><p class="ksp-goal-l"><span>$16,000</span><span>$18,000 · Tokyo</span></p>'+
       '<p class="ksp-sub">Hit $18,000 and we hire <b>Mika Bridgebook</b> and her band to play City Pop covers live in Roppongi, Tokyo, fall 2027. The First Edition is sold out: only <b>8 of 150 copies</b> are left, all Limited Editions, open until 25 December.</p>'+
       (cd?'<div class="ksp-tm" role="timer" aria-label="Time left to claim a copy"><span><b>00</b>days</span><span><b>00</b>hrs</span><span><b>00</b>min</span><span><b>00</b>sec</span></div>':'')+
       '<a class="ksp-cta" href="'+U+'" target="_blank" rel="noopener">Get us to Tokyo · $150 <span>→</span></a>'+

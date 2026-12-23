@@ -1402,7 +1402,7 @@ for _f in glob.glob(os.path.join(OUT,"**","index.html"),recursive=True)+[os.path
     _h=_h.replace("</head>",_ICON+"</head>",1)
     if _GC: _h=_h.replace("</body>",_GC+"</body>",1)
     if _rel=="index.html":  # homepage: book strip in the first screen
-        _h=_h.replace('<main id="main">','<main id="main"><a class="bkbar" href="'+ks("home-bar")+'" target="_blank" rel="noopener"><span class="bkbar-dot" aria-hidden="true">●</span> <b>Somehow, City Pop</b> — Only 8 copies left, until Dec 25. Just $220 from the Tokyo launch party. <u>Back it ↗</u></a>',1)
+        _h=_h.replace('<main id="main">','<main id="main"><a class="bkbar" href="'+ks("home-bar")+'" target="_blank" rel="noopener"><span class="bkbar-dot" aria-hidden="true">●</span> <b>Somehow, City Pop</b> — Only 8 copies left, until Dec 25. Just $50 from the Tokyo launch party. <u>Back it ↗</u></a>',1)
     elif _rel.startswith("blog/") and _rel!="blog/index.html" and re.search(r'class="[^"]*\b(ar-body|ap-body|tt)\b',_h):  # posts: card after the 3rd paragraph
         _i=re.search(r'class="[^"]*\b(ar-body|ap-body|tt)\b',_h).start(); _n=0
         for _m in re.finditer(r"</p>",_h[_i:]):
